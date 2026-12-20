@@ -1,2 +1,1 @@
-// Постави тук адреса на уеб приложението от Google Apps Script (завършва на /exec).
-window.APP_URL = 'ПОСТАВИ_АДРЕСА_ТУК';
+window.APP_URL = 'https://script.google.com/macros/s/AKfycbwQT-k7smO_4tp4z-_z-rld4aZ7y7arSReFD7-GAGRC7T9o5mgEKM1402FVdFH5P-fV/exec';
