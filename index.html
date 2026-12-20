@@ -38,14 +38,15 @@ a{color:#ffc93c;font-weight:700}
  <p>Инсталирай приложението и го отваряй с една иконка на телефона.</p>
  <button class="b" id="inst" hidden>Инсталирай приложението</button>
  <p id="done" hidden><b>Готово!</b> Намери иконката „Мисия 2027“ на началния екран.</p>
- <div class="s" id="ios" hidden><b>На iPhone (в Safari):</b><ol><li>Натисни бутона „Споделяне“ (квадрат със стрелка нагоре).</li><li>Избери „Добавяне към началния екран“.</li><li>Натисни „Добави“.</li></ol></div>
+ <div class="s" id="ios" hidden><b>На iPhone (в Safari):</b><ol><li>Натисни бутона „Споделяне“ (квадрат със стрелка нагоре).</li><li>Избери „Добавяне към началния екран“.</li><li>Натисни „Добави“.</li></ol><p style="margin:8px 0 0;font-size:.9rem">Ако си отворил връзката от Viber, Messenger или друго приложение, първо я отвори в Safari (менюто ⋯, после „Отвори в Safari“).</p></div>
  <div class="s" id="how" hidden><b>На Android (в Chrome):</b><ol><li>Натисни менюто ⋮ горе вдясно.</li><li>Избери „Инсталиране на приложение“ или „Добавяне към началния екран“.</li></ol></div>
  <button class="b g" id="go">Продължи в браузъра</button>
 </div>
 </div>
-<script src="config.js"></script>
 <script>
 (function(){
+var cs=document.createElement('script');cs.src='config.js?t='+Date.now();cs.onload=cs.onerror=init;document.head.appendChild(cs);
+function init(){
 var u=window.APP_URL,$=function(i){return document.getElementById(i)},f=$('f'),m=$('m'),t=$('t'),land=$('land'),dp=null;
 var standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
 var ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
@@ -59,7 +60,8 @@ $('inst').onclick=function(){if(!dp)return;dp.prompt();dp.userChoice.then(functi
 $('go').onclick=openApp;
 if(!/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec/.test(u||''))bad();
 else if(standalone)openApp();
-else{land.hidden=false;if(ios)$('ios').hidden=false;else $('how').hidden=false}
+else{land.hidden=false;var and=/android/i.test(navigator.userAgent);if(ios||!and)$('ios').hidden=false;if(!ios)$('how').hidden=false}
+}
 })();
 </script>
 </body>
