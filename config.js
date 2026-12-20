@@ -1,1 +1,1 @@
-window.APP_URL = 'https://script.google.com/macros/s/AKfycbwQT-k7smO_4tp4z-_z-rld4aZ7y7arSReFD7-GAGRC7T9o5mgEKM1402FVdFH5P-fV/exec';
+https://script.google.com/macros/s/AKfycbzkuxC40-UcR3hDl6BO1ALb24dcIHg9rxCVsjQ0IZpPSjbRs8qe65lxTJnwGfg9eBWy/exec
