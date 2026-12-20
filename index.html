@@ -13,27 +13,53 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
 <style>
+[hidden]{display:none!important}
 html,body{margin:0;height:100%;background:#0e2236;color:#f3f6fa;font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
 #w{position:fixed;inset:0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);display:flex;flex-direction:column}
 iframe{flex:1;border:0;width:100%;background:#0e2236}
-#m{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
+.c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;overflow:auto}
+.c img{width:96px;height:96px;border-radius:22px}
+.c h1{margin:12px 0 4px;font-size:1.8rem}
+.c p{margin:6px 0;max-width:420px}
+.b{display:block;width:100%;max-width:360px;min-height:54px;margin:12px auto 0;padding:12px 18px;border:0;border-radius:14px;background:#ffc93c;color:#0e2236;font:inherit;font-weight:800;cursor:pointer}
+.b.g{background:transparent;color:#f3f6fa;border:2px solid #1d4266}
+.s{background:#163450;border-radius:16px;padding:14px 18px;margin-top:14px;max-width:420px;text-align:left}
+.s ol{margin:6px 0 0;padding-left:22px}
 a{color:#ffc93c;font-weight:700}
 </style>
 </head>
 <body>
 <div id="w">
-<iframe id="f" title="Мисия 2027" allow="camera *; fullscreen *; clipboard-write *"></iframe>
-<div id="m"><h1>Мисия 2027</h1><p id="t">Зареждам…</p></div>
+<iframe id="f" hidden title="Мисия 2027" allow="camera *; fullscreen *; clipboard-write *"></iframe>
+<div id="m" class="c" hidden><h1>Мисия 2027</h1><p id="t">Зареждам…</p></div>
+<div id="land" class="c" hidden>
+ <img src="icon-192.png" alt="">
+ <h1>Мисия 2027</h1>
+ <p>Инсталирай приложението и го отваряй с една иконка на телефона.</p>
+ <button class="b" id="inst" hidden>Инсталирай приложението</button>
+ <p id="done" hidden><b>Готово!</b> Намери иконката „Мисия 2027“ на началния екран.</p>
+ <div class="s" id="ios" hidden><b>На iPhone (в Safari):</b><ol><li>Натисни бутона „Споделяне“ (квадрат със стрелка нагоре).</li><li>Избери „Добавяне към началния екран“.</li><li>Натисни „Добави“.</li></ol></div>
+ <div class="s" id="how" hidden><b>На Android (в Chrome):</b><ol><li>Натисни менюто ⋮ горе вдясно.</li><li>Избери „Инсталиране на приложение“ или „Добавяне към началния екран“.</li></ol></div>
+ <button class="b g" id="go">Продължи в браузъра</button>
+</div>
 </div>
 <script src="config.js"></script>
 <script>
 (function(){
-var u=window.APP_URL,f=document.getElementById('f'),t=document.getElementById('t'),m=document.getElementById('m');
-if(!/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec/.test(u||'')){f.remove();t.innerHTML='Липсва адресът на приложението. Отвори файла <b>config.js</b> и постави адреса, който завършва на /exec.';return}
-f.onload=function(){m.remove()};
-f.src=u;
-setTimeout(function(){if(m.isConnected)t.innerHTML='Зарежда се бавно. Провери интернет връзката или <a href="'+u+'">отвори приложението директно</a>.'},12000);
+var u=window.APP_URL,$=function(i){return document.getElementById(i)},f=$('f'),m=$('m'),t=$('t'),land=$('land'),dp=null;
+var standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+var ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function bad(){f.remove();land.hidden=true;m.hidden=false;t.innerHTML='Липсва адресът на приложението. Отвори файла <b>config.js</b> и постави адреса, който завършва на /exec.'}
+function openApp(){land.hidden=true;m.hidden=false;f.hidden=false;f.onload=function(){if(m.isConnected)m.remove()};f.src=u;
+ setTimeout(function(){if(m.isConnected)t.innerHTML='Зарежда се бавно. Провери интернет връзката или <a href="'+u+'">отвори приложението директно</a>.'},12000)}
 if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
+addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;$('inst').hidden=false;$('how').hidden=true});
+addEventListener('appinstalled',function(){$('done').hidden=false;$('inst').hidden=true;$('how').hidden=true;$('ios').hidden=true});
+$('inst').onclick=function(){if(!dp)return;dp.prompt();dp.userChoice.then(function(){dp=null;$('inst').hidden=true},function(){})};
+$('go').onclick=openApp;
+if(!/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec/.test(u||''))bad();
+else if(standalone)openApp();
+else{land.hidden=false;if(ios)$('ios').hidden=false;else $('how').hidden=false}
 })();
 </script>
 </body>
